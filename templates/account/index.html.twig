@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+<h1>Mon compte</h1>
+
+{% for message in app.flashes('success') %}
+    <div class="alert alert-success">{{ message }}</div>
+{% endfor %}
+
+<p><strong>Nom :</strong> {{ app.user.nom }}</p>
+<p><strong>Prénom :</strong> {{ app.user.prenom }}</p>
+<p><strong>Email :</strong> {{ app.user.email }}</p>
+<p><strong>Téléphone :</strong> {{ app.user.telephone ?: '-' }}</p>
+
+<a class="btn btn-primary" href="{{ path('app_account_edit') }}">Modifier mon profil</a>
+<a class="btn btn-secondary" href="{{ path('app_account_password') }}">Changer mon mot de passe</a>
+{% endblock %}
