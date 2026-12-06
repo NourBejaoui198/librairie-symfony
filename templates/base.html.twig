@@ -89,8 +89,9 @@
                                 </li>
 
                                 <li class="cart-dropdown">
-                                    {# Le lien du panier sera branché en phase 5 #}
-                                    <a href="#"><svg class="cart"><use xlink:href="#cart"></use></svg><span class="fs-6 fw-light">(0)</span></a>
+                                      <a href="{{ path('cart_index') }}">
+                                          <svg class="cart"><use xlink:href="#cart"></use></svg><span class="fs-6 fw-light">({{ cart.count }})</span>
+                                      </a>
                                 </li>
                             </ul>
                         </div>

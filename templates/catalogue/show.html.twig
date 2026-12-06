@@ -38,7 +38,13 @@
             <p>{{ livre.description|nl2br }}</p>
         {% endif %}
 
-        {# Le formulaire « Ajouter au panier » arrive en phase 5 #}
+        {% if livre.stock > 0 %}
+            <form method="post" action="{{ path('cart_add', {id: livre.id}) }}" class="d-flex gap-2 mt-3" style="max-width:280px">
+               <input type="hidden" name="_token" value="{{ csrf_token('cart') }}">
+               <input type="number" name="quantite" value="1" min="1" max="{{ livre.stock }}" class="form-control">
+               <button class="btn btn-dark text-nowrap">Ajouter au panier</button>
+            </form>
+        {% endif %}
     </div>
 </div>
 {% endblock %}
