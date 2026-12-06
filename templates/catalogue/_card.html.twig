@@ -1,0 +1,27 @@
+{% set image = livre.couverture
+    ? asset('uploads/couvertures/' ~ livre.couverture)
+    : asset('shop/images/product-item' ~ ((livre.id % 12) + 1) ~ '.png') %}
+
+<div class="col">
+    <div class="card position-relative p-4 border rounded-3 h-100">
+        {% if livre.stock == 0 %}
+            <div class="position-absolute">
+                <p class="bg-danger py-1 px-3 fs-6 text-white rounded-2">Rupture</p>
+            </div>
+        {% endif %}
+
+        <a href="{{ path('catalogue_show', {id: livre.id}) }}">
+            <img src="{{ image }}" class="img-fluid shadow-sm" alt="{{ livre.titre }}">
+        </a>
+        <h6 class="mt-4 mb-0 fw-bold"><a href="{{ path('catalogue_show', {id: livre.id}) }}">{{ livre.titre }}</a></h6>
+        <p class="my-2 fs-6 text-black-50">{{ livre.auteur }}</p>
+        <span class="price text-primary fw-bold mb-2 fs-5">{{ livre.prix|number_format(2, ',', ' ') }} DT</span>
+
+        <div class="card-concern position-absolute start-0 end-0 d-flex gap-2">
+            {# Le bouton « Ajouter au panier » remplacera ce lien en phase 5 #}
+            <a href="{{ path('catalogue_show', {id: livre.id}) }}" class="btn btn-dark" title="Voir le livre">
+                <svg class="cart"><use xlink:href="#cart"></use></svg>
+            </a>
+        </div>
+    </div>
+</div>

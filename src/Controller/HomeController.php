@@ -2,6 +2,8 @@
 
 namespace App\Controller;
 
+use App\Repository\CategorieRepository;
+use App\Repository\LivreRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -9,8 +11,12 @@ use Symfony\Component\Routing\Attribute\Route;
 final class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
-    public function index(): Response
+    public function index(LivreRepository $livres, CategorieRepository $categories): Response
     {
-        return new Response('<h1>Accueil</h1>');
+        return $this->render('home/index.html.twig', [
+            'recents' => $livres->findRecents(8),
+            'meilleures' => $livres->findMeilleuresVentes(4),
+            'categories' => $categories->findAll(),
+        ]);
     }
 }

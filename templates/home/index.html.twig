@@ -1,20 +1,103 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello HomeController!{% endblock %}
+{% block title %}Accueil - Librairie{% endblock %}
+{% block main_class %}{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<section id="billboard" class="position-relative d-flex align-items-center py-5 bg-light-gray"
+         style="background-image: url({{ asset('shop/images/banner-image-bg.jpg') }}); background-size: cover; background-position: center; min-height: 520px;">
+    <div class="container">
+        <div class="row d-flex flex-column-reverse flex-md-row align-items-center">
+            <div class="col-md-5 offset-md-1 mt-5 mt-md-0 text-center text-md-start">
+                <div class="banner-content">
+                    <h2>Bienvenue dans votre librairie en ligne</h2>
+                    <p>Des centaines de titres, livrés chez vous.</p>
+                    <a href="{{ path('catalogue_index') }}" class="btn mt-3">Voir le catalogue</a>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <img src="{{ asset('shop/images/banner-image.png') }}" class="img-fluid" alt="banner">
+            </div>
+        </div>
+    </div>
+</section>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+<section id="company-services" class="padding-large pb-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 pb-3">
+                <div class="icon-box d-flex">
+                    <div class="icon-box-icon pe-3 pb-3"><svg class="cart-outline"><use xlink:href="#cart-outline"/></svg></div>
+                    <div class="icon-box-content"><h4 class="card-title mb-1 text-dark">Livraison rapide</h4><p>2 à 3 jours ouvrables.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 pb-3">
+                <div class="icon-box d-flex">
+                    <div class="icon-box-icon pe-3 pb-3"><svg class="quality"><use xlink:href="#quality"/></svg></div>
+                    <div class="icon-box-content"><h4 class="card-title mb-1 text-dark">Qualité garantie</h4><p>Des livres soigneusement choisis.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 pb-3">
+                <div class="icon-box d-flex">
+                    <div class="icon-box-icon pe-3 pb-3"><svg class="price-tag"><use xlink:href="#price-tag"/></svg></div>
+                    <div class="icon-box-content"><h4 class="card-title mb-1 text-dark">Prix avantageux</h4><p>Des tarifs accessibles à tous.</p></div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 pb-3">
+                <div class="icon-box d-flex">
+                    <div class="icon-box-icon pe-3 pb-3"><svg class="shield-plus"><use xlink:href="#shield-plus"/></svg></div>
+                    <div class="icon-box-content"><h4 class="card-title mb-1 text-dark">Commande sécurisée</h4><p>Vos données sont protégées.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/laragon/www/librairie/src/Controller/HomeController.php</code></li>
-        <li>Your template at <code>C:/laragon/www/librairie/templates/home/index.html.twig</code></li>
-    </ul>
-</div>
+<section id="best-selling-items" class="padding-large">
+    <div class="container">
+        <div class="section-title d-md-flex justify-content-between align-items-center mb-4">
+            <h3 class="d-flex align-items-center">Meilleures ventes</h3>
+            <a href="{{ path('catalogue_index', {tri: 'popularite'}) }}" class="btn">Voir tout</a>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for livre in meilleures %}
+                {% include 'catalogue/_card.html.twig' %}
+            {% else %}
+                <p class="text-muted">Aucune vente pour l'instant.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="latest-items" class="padding-large pt-0">
+    <div class="container">
+        <div class="section-title d-md-flex justify-content-between align-items-center mb-4">
+            <h3 class="d-flex align-items-center">Nouveautés</h3>
+            <a href="{{ path('catalogue_index') }}" class="btn">Voir tout</a>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+            {% for livre in recents %}
+                {% include 'catalogue/_card.html.twig' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="categories" class="padding-large pt-0">
+    <div class="container">
+        <div class="section-title overflow-hidden mb-4"><h3 class="d-flex align-items-center">Catégories</h3></div>
+        <div class="row">
+            {% for categorie in categories %}
+                <div class="col-md-4">
+                    <div class="card mb-4 border-0 rounded-3 position-relative">
+                        <a href="{{ path('catalogue_index', {categorie: categorie.id}) }}">
+                            <img src="{{ asset('shop/images/category' ~ ((loop.index0 % 3) + 1) ~ '.jpg') }}" class="img-fluid rounded-3" alt="{{ categorie.nom }}">
+                            <h6 class="position-absolute bottom-0 bg-primary m-4 py-2 px-3 rounded-3 text-white">{{ categorie.nom }}</h6>
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
 {% endblock %}

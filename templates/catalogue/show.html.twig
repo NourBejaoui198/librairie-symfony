@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }} - Librairie{% endblock %}
+
+{% block body %}
+{% set image = livre.couverture
+    ? asset('uploads/couvertures/' ~ livre.couverture)
+    : asset('shop/images/product-item' ~ ((livre.id % 12) + 1) ~ '.png') %}
+
+<a href="{{ path('catalogue_index') }}" class="btn btn-link px-0">&larr; Retour au catalogue</a>
+
+<div class="row mt-2">
+    <div class="col-md-4 mb-4 text-center">
+        <img src="{{ image }}" class="img-fluid rounded shadow-sm" alt="{{ livre.titre }}">
+    </div>
+    <div class="col-md-8">
+        <h1 class="h3">{{ livre.titre }}</h1>
+        <p class="text-muted">par {{ livre.auteur }}</p>
+        <p class="fs-4 fw-bold text-primary">{{ livre.prix|number_format(2, ',', ' ') }} DT</p>
+
+        <p>
+            {% if livre.stock > 0 %}
+                <span class="badge bg-success">En stock ({{ livre.stock }})</span>
+            {% else %}
+                <span class="badge bg-danger">Rupture de stock</span>
+            {% endif %}
+        </p>
+
+        <ul class="list-unstyled">
+            <li><strong>Catégorie :</strong> {{ livre.categorie.nom }}</li>
+            <li><strong>Langue :</strong> {{ livre.langue }}</li>
+            {% if livre.nbPages %}<li><strong>Pages :</strong> {{ livre.nbPages }}</li>{% endif %}
+            {% if livre.datePublication %}<li><strong>Publié le :</strong> {{ livre.datePublication|date('d/m/Y') }}</li>{% endif %}
+        </ul>
+
+        {% if livre.description %}
+            <h2 class="h6">Description</h2>
+            <p>{{ livre.description|nl2br }}</p>
+        {% endif %}
+
+        {# Le formulaire « Ajouter au panier » arrive en phase 5 #}
+    </div>
+</div>
+{% endblock %}
