@@ -1,0 +1,22 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Modifier le livre{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-4 text-gray-800">Modifier : {{ livre.titre }}</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        {% if livre.couverture %}
+            <p>Couverture actuelle :</p>
+            <img src="{{ asset('uploads/couvertures/' ~ livre.couverture) }}" alt="" style="height:120px" class="mb-3">
+        {% endif %}
+
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+            <a href="{{ path('app_livre_index') }}" class="btn btn-secondary">Retour</a>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

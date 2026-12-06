@@ -4,8 +4,8 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
-     router.request_context.scheme: 'http'
-     router.request_context.host: '127.0.0.1:8000'
+    couvertures_directory: '%kernel.project_dir%/public/uploads/couvertures'
+
 services:
     # default configuration for services in *this* file
     _defaults:
@@ -23,3 +23,6 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+    App\Service\FileUploader:
+        arguments:
+            $targetDirectory: '%couvertures_directory%'

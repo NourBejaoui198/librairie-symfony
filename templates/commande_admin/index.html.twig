@@ -1,0 +1,62 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Commandes{% endblock %}
+
+{% set badges = {'En attente': 'warning', 'Confirmée': 'info', 'Expédiée': 'primary', 'Livrée': 'success', 'Annulée': 'danger'} %}
+
+{% block body %}
+<h1 class="h3 mb-4 text-gray-800">Commandes</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form method="get" class="form-inline">
+            <select name="statut" class="form-control mr-2 mb-2">
+                <option value="">Tous les statuts</option>
+                {% for s in statuts %}
+                    <option value="{{ s }}" {{ filtres.statut == s ? 'selected' : '' }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+            <label class="mr-1 mb-2">Du</label>
+            <input type="date" name="du" value="{{ filtres.du }}" class="form-control mr-2 mb-2">
+            <label class="mr-1 mb-2">au</label>
+            <input type="date" name="au" value="{{ filtres.au }}" class="form-control mr-2 mb-2">
+            <input type="text" name="client" value="{{ filtres.client }}" placeholder="Client (nom, email)" class="form-control mr-2 mb-2">
+            <button class="btn btn-primary mr-2 mb-2">Filtrer</button>
+            <a href="{{ path('admin_commande_index') }}" class="btn btn-secondary mb-2">Réinitialiser</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" width="100%">
+                <thead>
+                    <tr>
+                        <th>Référence</th>
+                        <th>Date</th>
+                        <th>Client</th>
+                        <th>Total</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for commande in commandes %}
+                    <tr>
+                        <td>{{ commande.reference }}</td>
+                        <td>{{ commande.dateCommande|date('d/m/Y H:i') }}</td>
+                        <td>{{ commande.user.prenom }} {{ commande.user.nom }}</td>
+                        <td>{{ commande.total|number_format(2, ',', ' ') }} DT</td>
+                        <td><span class="badge badge-{{ badges[commande.statut] ?? 'secondary' }}">{{ commande.statut }}</span></td>
+                        <td><a href="{{ path('admin_commande_show', {id: commande.id}) }}" class="btn btn-sm btn-primary">Détail</a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center">Aucune commande.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

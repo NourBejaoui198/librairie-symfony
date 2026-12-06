@@ -16,28 +16,36 @@ class CommandeRepository extends ServiceEntityRepository
         parent::__construct($registry, Commande::class);
     }
 
-    //    /**
-    //     * @return Commande[] Returns an array of Commande objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('c.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * Commandes filtrées par statut, période et client (dashboard admin).
+     *
+     * @return Commande[]
+     */
+    public function findByFilters(?string $statut, ?string $du, ?string $au, ?string $client): array
+    {
+        $qb = $this->createQueryBuilder('c')
+            ->join('c.user', 'u')
+            ->addSelect('u')
+            ->orderBy('c.dateCommande', 'DESC');
 
-    //    public function findOneBySomeField($value): ?Commande
-    //    {
-    //        return $this->createQueryBuilder('c')
-    //            ->andWhere('c.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        if ($statut) {
+            $qb->andWhere('c.statut = :statut')->setParameter('statut', $statut);
+        }
+
+        if ($du && ($dateDu = \DateTimeImmutable::createFromFormat('Y-m-d', $du))) {
+            $qb->andWhere('c.dateCommande >= :du')->setParameter('du', $dateDu->setTime(0, 0));
+        }
+
+        if ($au && ($dateAu = \DateTimeImmutable::createFromFormat('Y-m-d', $au))) {
+            // jusqu'à la fin de la journée choisie
+            $qb->andWhere('c.dateCommande < :au')->setParameter('au', $dateAu->setTime(0, 0)->modify('+1 day'));
+        }
+
+        if ($client) {
+            $qb->andWhere('u.nom LIKE :client OR u.prenom LIKE :client OR u.email LIKE :client')
+               ->setParameter('client', '%' . $client . '%');
+        }
+
+        return $qb->getQuery()->getResult();
+    }
 }

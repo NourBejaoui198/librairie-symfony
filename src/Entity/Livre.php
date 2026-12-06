@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\LivreRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: LivreRepository::class)]
 class Livre
@@ -15,24 +16,34 @@ class Livre
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le titre est obligatoire.')]
+    #[Assert\Length(max: 255)]
     private ?string $titre = null;
 
     #[ORM\Column(length: 150)]
+    #[Assert\NotBlank(message: "L'auteur est obligatoire.")]
+    #[Assert\Length(max: 150)]
     private ?string $auteur = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'Le prix est obligatoire.')]
+    #[Assert\PositiveOrZero(message: 'Le prix doit être positif.')]
     private ?float $prix = null;
 
     #[ORM\Column]
+    #[Assert\NotNull(message: 'Le stock est obligatoire.')]
+    #[Assert\PositiveOrZero(message: 'Le stock ne peut pas être négatif.')]
     private ?int $stock = null;
 
     #[ORM\Column(length: 50)]
+    #[Assert\NotBlank(message: 'La langue est obligatoire.')]
     private ?string $langue = null;
 
     #[ORM\Column(nullable: true)]
+    #[Assert\Positive(message: 'Le nombre de pages doit être positif.')]
     private ?int $nbPages = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
@@ -43,6 +54,7 @@ class Livre
 
     #[ORM\ManyToOne(inversedBy: 'livres')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull(message: 'Choisissez une catégorie.')]
     private ?Categorie $categorie = null;
 
     public function getId(): ?int

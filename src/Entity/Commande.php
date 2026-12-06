@@ -10,6 +10,20 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: CommandeRepository::class)]
 class Commande
 {
+    public const STATUT_EN_ATTENTE = 'En attente';
+    public const STATUT_CONFIRMEE = 'Confirmée';
+    public const STATUT_EXPEDIEE = 'Expédiée';
+    public const STATUT_LIVREE = 'Livrée';
+    public const STATUT_ANNULEE = 'Annulée';
+
+    public const STATUTS = [
+        self::STATUT_EN_ATTENTE,
+        self::STATUT_CONFIRMEE,
+        self::STATUT_EXPEDIEE,
+        self::STATUT_LIVREE,
+        self::STATUT_ANNULEE,
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

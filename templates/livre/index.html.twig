@@ -1,0 +1,69 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Livres{% endblock %}
+
+{% block body %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Livres</h1>
+    <a href="{{ path('app_livre_new') }}" class="btn btn-primary btn-sm shadow-sm">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Ajouter un livre
+    </a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" width="100%">
+                <thead>
+                    <tr>
+                        <th>Couverture</th>
+                        <th>Titre</th>
+                        <th>Auteur</th>
+                        <th>Catégorie</th>
+                        <th>Prix</th>
+                        <th>Stock</th>
+                        <th style="width:180px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for livre in livres %}
+                    <tr>
+                        <td>
+                            {% if livre.couverture %}
+                                <img src="{{ asset('uploads/couvertures/' ~ livre.couverture) }}"
+                                     alt="{{ livre.titre }}" style="height:60px">
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ livre.titre }}</td>
+                        <td>{{ livre.auteur }}</td>
+                        <td>{{ livre.categorie ? livre.categorie.nom : '-' }}</td>
+                        <td>{{ livre.prix|number_format(2, ',', ' ') }} DT</td>
+                        <td>
+                            {% if livre.stock == 0 %}
+                                <span class="badge badge-danger">Rupture</span>
+                            {% elseif livre.stock <= 5 %}
+                                <span class="badge badge-warning">{{ livre.stock }}</span>
+                            {% else %}
+                                {{ livre.stock }}
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ path('app_livre_edit', {id: livre.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
+                            <form method="post" action="{{ path('app_livre_delete', {id: livre.id}) }}"
+                                  class="d-inline" onsubmit="return confirm('Supprimer ce livre ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ livre.id) }}">
+                                <button class="btn btn-sm btn-danger">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="text-center">Aucun livre.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

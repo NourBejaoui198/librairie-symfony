@@ -1,0 +1,52 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Clients{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-4 text-gray-800">Clients</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form method="get" class="form-inline">
+            <input type="text" name="q" value="{{ q }}" placeholder="Nom, prénom ou email" class="form-control mr-2">
+            <button class="btn btn-primary mr-2">Rechercher</button>
+            <a href="{{ path('admin_client_index') }}" class="btn btn-secondary">Réinitialiser</a>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover" width="100%">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>Inscrit le</th>
+                        <th>Commandes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for client in clients %}
+                    <tr>
+                        <td>{{ client.id }}</td>
+                        <td>{{ client.prenom }} {{ client.nom }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.telephone ?: '-' }}</td>
+                        <td>{{ client.createdAt|date('d/m/Y') }}</td>
+                        <td>{{ client.commandes|length }}</td>
+                        <td><a href="{{ path('admin_client_show', {id: client.id}) }}" class="btn btn-sm btn-primary">Détail</a></td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="text-center">Aucun client.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouvelle catégorie{% endblock %}
+
+{% block body %}
+<h1 class="h3 mb-4 text-gray-800">Nouvelle catégorie</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="{{ path('app_categorie_index') }}" class="btn btn-secondary">Retour</a>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}
