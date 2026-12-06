@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes commandes - Librairie{% endblock %}
+
+{% set badges = {'En attente': 'warning', 'Confirmée': 'info', 'Expédiée': 'primary', 'Livrée': 'success', 'Annulée': 'danger'} %}
+
+{% block body %}
+<h1 class="h3 mb-4">Mes commandes</h1>
+
+{% if commandes is empty %}
+    <p class="text-muted">Vous n'avez pas encore passé de commande.</p>
+    <a href="{{ path('catalogue_index') }}" class="btn btn-dark">Voir le catalogue</a>
+{% else %}
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Référence</th><th>Date</th><th>Total</th><th>Statut</th><th></th></tr></thead>
+            <tbody>
+            {% for commande in commandes %}
+                <tr>
+                    <td>{{ commande.reference }}</td>
+                    <td>{{ commande.dateCommande|date('d/m/Y H:i') }}</td>
+                    <td>{{ commande.total|number_format(2, ',', ' ') }} DT</td>
+                    <td><span class="badge bg-{{ badges[commande.statut] ?? 'secondary' }}">{{ commande.statut }}</span></td>
+                    <td><a href="{{ path('client_commande_show', {id: commande.id}) }}" class="btn btn-sm btn-outline-dark">Détail</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+{% endblock %}

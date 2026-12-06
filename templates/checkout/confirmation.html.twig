@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande confirmée - Librairie{% endblock %}
+
+{% block body %}
+<div class="text-center mb-4">
+    <h1 class="h3">Merci pour votre commande !</h1>
+    <p class="lead mb-1">Référence : <strong>{{ commande.reference }}</strong></p>
+    <p class="text-muted">Statut : {{ commande.statut }}</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-body shadow-sm mb-3">
+            <p class="mb-1"><strong>Livraison :</strong> {{ commande.adresseLivraison }}, {{ commande.codePostal }} {{ commande.ville }}, {{ commande.pays }}</p>
+            <p class="mb-1"><strong>Téléphone :</strong> {{ commande.telephone }}</p>
+            <p class="mb-0"><strong>Paiement :</strong> {{ commande.modePaiement }}</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Livre</th><th>Prix</th><th>Qté</th><th>Sous-total</th></tr></thead>
+                <tbody>
+                {% for ligne in commande.ligneCommandes %}
+                    <tr>
+                        <td>{{ ligne.livre.titre }}</td>
+                        <td>{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT</td>
+                        <td>{{ ligne.quantite }}</td>
+                        <td>{{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} DT</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr><th colspan="3" class="text-end">Total</th><th>{{ commande.total|number_format(2, ',', ' ') }} DT</th></tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="text-center">
+            <a href="{{ path('client_commande_index') }}" class="btn btn-dark">Mes commandes</a>
+            <a href="{{ path('catalogue_index') }}" class="btn btn-outline-dark">Continuer mes achats</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

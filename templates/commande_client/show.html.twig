@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commande {{ commande.reference }} - Librairie{% endblock %}
+
+{% set badges = {'En attente': 'warning', 'Confirmée': 'info', 'Expédiée': 'primary', 'Livrée': 'success', 'Annulée': 'danger'} %}
+
+{% block body %}
+<a href="{{ path('client_commande_index') }}" class="btn btn-link px-0">&larr; Mes commandes</a>
+<h1 class="h3 mb-3">Commande {{ commande.reference }}
+    <span class="badge bg-{{ badges[commande.statut] ?? 'secondary' }} fs-6">{{ commande.statut }}</span>
+</h1>
+
+<div class="card card-body shadow-sm mb-4">
+    <p class="mb-1"><strong>Date :</strong> {{ commande.dateCommande|date('d/m/Y H:i') }}</p>
+    <p class="mb-1"><strong>Livraison :</strong> {{ commande.adresseLivraison }}, {{ commande.codePostal }} {{ commande.ville }}, {{ commande.pays }}</p>
+    <p class="mb-1"><strong>Téléphone :</strong> {{ commande.telephone }}</p>
+    <p class="mb-0"><strong>Paiement :</strong> {{ commande.modePaiement }}</p>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Livre</th><th>Prix</th><th>Qté</th><th>Sous-total</th></tr></thead>
+        <tbody>
+        {% for ligne in commande.ligneCommandes %}
+            <tr>
+                <td>{{ ligne.livre.titre }}</td>
+                <td>{{ ligne.prixUnitaire|number_format(2, ',', ' ') }} DT</td>
+                <td>{{ ligne.quantite }}</td>
+                <td>{{ (ligne.prixUnitaire * ligne.quantite)|number_format(2, ',', ' ') }} DT</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr><th colspan="3" class="text-end">Total</th><th>{{ commande.total|number_format(2, ',', ' ') }} DT</th></tr>
+        </tfoot>
+    </table>
+</div>
+
+{% if is_granted('COMMANDE_CANCEL', commande) %}
+    <form method="post" action="{{ path('client_commande_cancel', {id: commande.id}) }}"
+          onsubmit="return confirm('Annuler cette commande ?');">
+        <input type="hidden" name="_token" value="{{ csrf_token('cancel' ~ commande.id) }}">
+        <button class="btn btn-outline-danger">Annuler la commande</button>
+    </form>
+{% elseif commande.statut in ['Expédiée', 'Livrée'] %}
+    <p class="text-muted">Cette commande a été expédiée : elle ne peut plus être annulée.</p>
+{% endif %}
+{% endblock %}
