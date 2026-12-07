@@ -1,8 +1,189 @@
 {% extends 'admin/base.html.twig' %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}Tableau de bord{% endblock %}
 
 {% block body %}
 <h1 class="h3 mb-4 text-gray-800">Tableau de bord</h1>
-<p>Bienvenue dans l'administration.</p>
+
+{# Cartes #}
+<div class="row">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-primary shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Chiffre d'affaires (jour)</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ caJour|number_format(2, ',', ' ') }} DT</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-calendar-day fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-success shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Chiffre d'affaires (mois)</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ caMois|number_format(2, ',', ' ') }} DT</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-calendar fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-info shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Chiffre d'affaires (année)</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ caAnnee|number_format(2, ',', ' ') }} DT</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-dollar-sign fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-warning shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Commandes ({{ enAttente }} en attente)</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ nbCommandes }}</div>
+                    </div>
+                    <div class="col-auto"><i class="fas fa-shopping-cart fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{# Graphiques #}
+<div class="row">
+    <div class="col-xl-8 col-lg-7">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Chiffre d'affaires par mois (DT)</h6></div>
+            <div class="card-body">
+                <div style="height:300px">
+                    <canvas id="chartCa" data-labels="{{ caParMois.labels|json_encode }}" data-values="{{ caParMois.values|json_encode }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-lg-5">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Commandes par statut</h6></div>
+            <div class="card-body">
+                <div style="height:300px">
+                    <canvas id="chartStatuts" data-labels="{{ statuts.labels|json_encode }}" data-values="{{ statuts.values|json_encode }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Livres les plus vendus (quantités)</h6></div>
+            <div class="card-body">
+                <div style="height:300px">
+                    <canvas id="chartTop" data-labels="{{ topLivres.labels|json_encode }}" data-values="{{ topLivres.values|json_encode }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Ventes par catégorie (DT)</h6></div>
+            <div class="card-body">
+                <div style="height:300px">
+                    <canvas id="chartCategories" data-labels="{{ categories.labels|json_encode }}" data-values="{{ categories.values|json_encode }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-xl-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Nouveaux clients par mois</h6></div>
+            <div class="card-body">
+                <div style="height:300px">
+                    <canvas id="chartClients" data-labels="{{ clients.labels|json_encode }}" data-values="{{ clients.values|json_encode }}"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-danger">Ruptures et stock faible (5 ou moins)</h6></div>
+            <div class="card-body">
+                <div class="table-responsive" style="max-height:300px; overflow:auto">
+                    <table class="table table-sm table-bordered mb-0">
+                        <thead><tr><th>Livre</th><th>Stock</th><th></th></tr></thead>
+                        <tbody>
+                        {% for livre in stockFaible %}
+                            <tr>
+                                <td>{{ livre.titre }}</td>
+                                <td>
+                                    {% if livre.stock == 0 %}
+                                        <span class="badge badge-danger">Rupture</span>
+                                    {% else %}
+                                        <span class="badge badge-warning">{{ livre.stock }}</span>
+                                    {% endif %}
+                                </td>
+                                <td><a href="{{ path('app_livre_edit', {id: livre.id}) }}" class="btn btn-sm btn-primary">Réapprovisionner</a></td>
+                            </tr>
+                        {% else %}
+                            <tr><td colspan="3" class="text-center">Aucun livre en rupture.</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script>
+    const couleurs = ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796'];
+
+    function graphique(id, type, titre, options) {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        const circulaire = ['doughnut', 'pie'].includes(type);
+        new Chart(el, {
+            type: type,
+            data: {
+                labels: JSON.parse(el.dataset.labels),
+                datasets: [{
+                    label: titre,
+                    data: JSON.parse(el.dataset.values),
+                    backgroundColor: circulaire ? couleurs : '#4e73df',
+                    borderColor: '#4e73df',
+                    tension: 0.3
+                }]
+            },
+            options: Object.assign({
+                maintainAspectRatio: false,
+                plugins: { legend: { display: circulaire } }
+            }, options || {})
+        });
+    }
+
+    graphique('chartCa', 'line', 'Chiffre d\'affaires (DT)');
+    graphique('chartStatuts', 'doughnut', 'Commandes');
+    graphique('chartTop', 'bar', 'Quantité vendue', { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } } });
+    graphique('chartCategories', 'doughnut', 'Ventes (DT)');
+    graphique('chartClients', 'bar', 'Nouveaux clients');
+</script>
 {% endblock %}
