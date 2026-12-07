@@ -8,20 +8,41 @@
 <h1 class="h3 mb-4">Mes commandes</h1>
 
 {% if commandes is empty %}
-    <p class="text-muted">Vous n'avez pas encore passé de commande.</p>
+    <p class="text-black-50">Vous n'avez pas encore passé de commande.</p>
     <a href="{{ path('catalogue_index') }}" class="btn btn-dark">Voir le catalogue</a>
 {% else %}
-    <div class="table-responsive">
+
+    {# Mobile : une carte par commande #}
+    <div class="d-md-none">
+        {% for commande in commandes %}
+            <div class="card p-3 mb-3 border rounded-3">
+                <div class="d-flex justify-content-between align-items-start" style="gap:.5rem">
+                    <strong class="text-break">{{ commande.reference }}</strong>
+                    <span class="badge bg-{{ badges[commande.statut] ?? 'secondary' }}">{{ commande.statut }}</span>
+                </div>
+                <div class="text-black-50 small mt-1">{{ commande.dateCommande|date('d/m/Y H:i') }}</div>
+                <div class="d-flex justify-content-between align-items-center mt-3" style="gap:.75rem">
+                    <span class="fw-bold">{{ commande.total|number_format(2, ',', ' ') }} DT</span>
+                    <a href="{{ path('client_commande_show', {id: commande.id}) }}" class="btn btn-dark" style="padding:.4rem 1.2rem; font-size:.85rem; margin-bottom:0">Détail</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {# Ordinateur et tablette : tableau #}
+    <div class="table-responsive d-none d-md-block">
         <table class="table align-middle">
-            <thead><tr><th>Référence</th><th>Date</th><th>Total</th><th>Statut</th><th></th></tr></thead>
+            <thead>
+                <tr><th>Référence</th><th>Date</th><th>Total</th><th>Statut</th><th></th></tr>
+            </thead>
             <tbody>
             {% for commande in commandes %}
                 <tr>
                     <td>{{ commande.reference }}</td>
                     <td>{{ commande.dateCommande|date('d/m/Y H:i') }}</td>
-                    <td>{{ commande.total|number_format(2, ',', ' ') }} DT</td>
+                    <td class="text-nowrap">{{ commande.total|number_format(2, ',', ' ') }} DT</td>
                     <td><span class="badge bg-{{ badges[commande.statut] ?? 'secondary' }}">{{ commande.statut }}</span></td>
-                    <td><a href="{{ path('client_commande_show', {id: commande.id}) }}" class="btn btn-sm btn-outline-dark">Détail</a></td>
+                    <td><a href="{{ path('client_commande_show', {id: commande.id}) }}" class="btn btn-dark" style="padding:.4rem 1.2rem; font-size:.85rem">Détail</a></td>
                 </tr>
             {% endfor %}
             </tbody>

@@ -9,6 +9,11 @@
     <link href="{{ asset('admin/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
     <link href="{{ asset('admin/css/sb-admin-2.min.css') }}" rel="stylesheet">
+
+    <style>
+        /* Espace entre des boutons qui passent l'un sous l'autre sur mobile */
+        .card-body .btn:not(.btn-sm) { margin-bottom: .5rem; }
+    </style>
     {% block stylesheets %}{% endblock %}
 </head>
 
@@ -36,17 +41,18 @@
         <hr class="sidebar-divider">
         <div class="sidebar-heading">Gestion</div>
 
-        <li class="nav-item">
+        <li class="nav-item {{ route starts with 'app_livre' ? 'active' : '' }}">
             <a class="nav-link" href="{{ path('app_livre_index') }}"><i class="fas fa-fw fa-book-open"></i><span>Livres</span></a>
         </li>
-        <li class="nav-item">
+        <li class="nav-item {{ route starts with 'app_categorie' ? 'active' : '' }}">
             <a class="nav-link" href="{{ path('app_categorie_index') }}"><i class="fas fa-fw fa-tags"></i><span>Catégories</span></a>
         </li>
-        <li class="nav-item">
+        <li class="nav-item {{ route starts with 'admin_commande' ? 'active' : '' }}">
             <a class="nav-link" href="{{ path('admin_commande_index') }}"><i class="fas fa-fw fa-shopping-cart"></i><span>Commandes</span></a>
         </li>
-        <li class="nav-item">
+        <li class="nav-item {{ route starts with 'admin_client' ? 'active' : '' }}">
             <a class="nav-link" href="{{ path('admin_client_index') }}"><i class="fas fa-fw fa-users"></i><span>Clients</span></a>
+        </li>
 
         <hr class="sidebar-divider d-none d-md-block">
 

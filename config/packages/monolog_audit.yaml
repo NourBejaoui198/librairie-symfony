@@ -1,0 +1,8 @@
+monolog:
+    channels: ['admin_audit']
+    handlers:
+        admin_audit:
+            type: stream
+            path: '%kernel.logs_dir%/admin.log'
+            level: info
+            channels: ['admin_audit']

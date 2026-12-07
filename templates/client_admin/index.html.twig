@@ -7,11 +7,15 @@
 
 <div class="card shadow mb-4">
     <div class="card-body">
-        <form method="get" class="form-inline">
-            <input type="text" name="q" value="{{ q }}" placeholder="Nom, prénom ou email" class="form-control mr-2">
-            <button class="btn btn-primary mr-2">Rechercher</button>
-            <a href="{{ path('admin_client_index') }}" class="btn btn-secondary">Réinitialiser</a>
-        </form>
+        <form method="get">
+    <div class="form-group mb-3">
+        <input type="text" name="q" value="{{ q }}" placeholder="Nom, prénom ou email" class="form-control">
+    </div>
+    <div class="d-flex flex-wrap" style="gap:.75rem">
+        <button class="btn btn-primary">Rechercher</button>
+        <a href="{{ path('admin_client_index') }}" class="btn btn-secondary">Réinitialiser</a>
+    </div>
+</form>
     </div>
 </div>
 

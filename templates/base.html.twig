@@ -12,6 +12,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <style>
+        /* Empêche la page de glisser sur le côté en mode mobile */
+        html, body { max-width: 100%; overflow-x: hidden; }
+        img, svg { max-width: 100%; }
+        /* Espace entre des boutons qui passent l'un sous l'autre sur mobile */
+        main .btn:not(.btn-sm) { margin-bottom: .5rem; }
+        /* Espace sous les tableaux, avant les boutons qui suivent */
+        main .table-responsive { margin-bottom: 1.5rem; }
+        /* Pied de page : liens plus faciles à toucher, séparateurs seulement sur mobile */
+        #footer .menu-item a { display: inline-block; padding: .15rem 0; }
+        @media (min-width: 992px) {
+            #footer .footer-col { border-bottom: 0 !important; margin-bottom: 0 !important; }
+        }
+    </style>
     {% block stylesheets %}{% endblock %}
 </head>
 <body>
@@ -20,7 +35,7 @@
     <div class="search-popup">
         <div class="search-popup-container">
             <form role="search" method="get" class="search-form" action="{{ path('catalogue_index') }}">
-                <input type="search" id="search-form" class="search-field" placeholder="Titre ou auteur, puis Entrée" name="q">
+                <input type="search" id="search-form" class="search-field" placeholder="Titre ou auteur" name="q">
                 <button type="submit" class="search-submit"><svg class="search"><use xlink:href="#search"></use></svg></button>
             </form>
         </div>
@@ -74,9 +89,9 @@
                                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
                                         <svg class="user"><use xlink:href="#user"></use></svg>
                                     </a>
-                                    <ul class="dropdown-menu dropdown-menu-end p-2">
+                                    <ul class="dropdown-menu dropdown-menu-start dropdown-menu-lg-end p-2">
                                         {% if app.user %}
-                                            <li class="px-3 py-1 small text-muted">{{ app.user.prenom }} {{ app.user.nom }}</li>
+                                            <li class="px-3 py-1 small text-black-50">{{ app.user.prenom }} {{ app.user.nom }}</li>
                                             <li><a class="dropdown-item" href="{{ path('app_account') }}">Mon compte</a></li>
                                             <li><a class="dropdown-item" href="{{ path('client_commande_index') }}">Mes commandes</a></li>
                                             <li><hr class="dropdown-divider"></li>
@@ -89,9 +104,9 @@
                                 </li>
 
                                 <li class="cart-dropdown">
-                                      <a href="{{ path('cart_index') }}">
-                                          <svg class="cart"><use xlink:href="#cart"></use></svg><span class="fs-6 fw-light">({{ cart.count }})</span>
-                                      </a>
+                                    <a href="{{ path('cart_index') }}">
+                                        <svg class="cart"><use xlink:href="#cart"></use></svg><span class="fs-6 fw-light">({{ cart.count }})</span>
+                                    </a>
                                 </li>
                             </ul>
                         </div>
@@ -114,39 +129,49 @@
 
     <footer id="footer" class="padding-large">
         <div class="container">
-            <div class="row d-flex flex-wrap justify-content-between">
-                <div class="col-lg-4 col-sm-6 pb-3">
+            <div class="row text-center text-md-start">
+
+                <div class="col-lg-4 col-md-12 pb-4 mb-3 border-bottom footer-col">
                     <div class="footer-menu">
-                        <img src="{{ asset('shop/images/main-logo.png') }}" alt="logo" class="img-fluid mb-2">
-                        <p>Votre librairie en ligne : romans, sciences, histoire, jeunesse et informatique.</p>
+                        <img src="{{ asset('shop/images/main-logo.png') }}" alt="Librairie" class="img-fluid mb-3" style="max-height:60px">
+                        <p class="mb-0">Votre librairie en ligne : romans, sciences, histoire, jeunesse et informatique.</p>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-6 pb-3">
-                    <div class="footer-menu text-capitalize">
+
+                <div class="col-lg-4 col-md-6 pb-4 mb-3 border-bottom footer-col">
+                    <div class="footer-menu">
                         <h5 class="widget-title pb-2">Liens rapides</h5>
-                        <ul class="menu-list list-unstyled">
-                            <li class="menu-item mb-1"><a href="{{ path('app_home') }}">Accueil</a></li>
-                            <li class="menu-item mb-1"><a href="{{ path('catalogue_index') }}">Catalogue</a></li>
-                            {% if not app.user %}
-                                <li class="menu-item mb-1"><a href="{{ path('app_login') }}">Connexion</a></li>
+                        <ul class="menu-list list-unstyled mb-0">
+                            <li class="menu-item mb-2"><a href="{{ path('app_home') }}">Accueil</a></li>
+                            <li class="menu-item mb-2"><a href="{{ path('catalogue_index') }}">Catalogue</a></li>
+                            <li class="menu-item mb-2"><a href="{{ path('cart_index') }}">Mon panier</a></li>
+                            {% if app.user %}
+                                <li class="menu-item mb-2"><a href="{{ path('client_commande_index') }}">Mes commandes</a></li>
+                            {% else %}
+                                <li class="menu-item mb-2"><a href="{{ path('app_login') }}">Connexion</a></li>
                             {% endif %}
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-4 col-sm-6 pb-3">
+
+                <div class="col-lg-4 col-md-6 pb-4 mb-3 footer-col">
                     <div class="footer-menu contact-item">
-                        <h5 class="widget-title text-capitalize pb-2">Contact</h5>
-                        <p>Une question ? <a href="mailto:contact@librairie.tn" class="text-decoration-underline">contact@librairie.tn</a></p>
+                        <h5 class="widget-title pb-2">Contact</h5>
+                        <p class="mb-2">Une question ?</p>
+                        <p class="mb-2"><a href="mailto:contact@librairie.tn" class="text-decoration-underline">contact@librairie.tn</a></p>
+                        <p class="mb-0">Livraison en 2 à 3 jours ouvrables</p>
                     </div>
                 </div>
+
             </div>
         </div>
     </footer>
-    <hr>
-    <div id="footer-bottom" class="mb-2">
-        <div class="container d-flex flex-wrap justify-content-between">
-            <p>&copy; 2026 Librairie</p>
-            <p>Template Bookly par <a href="https://templatesjungle.com/" target="_blank" rel="noopener">TemplatesJungle</a></p>
+
+    <hr class="my-0">
+    <div id="footer-bottom" class="py-3">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center text-center" style="gap:.25rem">
+            <p class="mb-0">&copy; 2026 Librairie</p>
+            <p class="mb-0 small">Template Bookly par <a href="https://templatesjungle.com/" target="_blank" rel="noopener">TemplatesJungle</a></p>
         </div>
     </div>
 

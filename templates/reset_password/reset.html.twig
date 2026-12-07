@@ -1,12 +1,20 @@
 {% extends 'base.html.twig' %}
+{% form_theme resetForm 'bootstrap_5_layout.html.twig' %}
 
-{% block title %}Reset your password{% endblock %}
+{% block title %}Nouveau mot de passe - Librairie{% endblock %}
 
 {% block body %}
-    <h1>Reset your password</h1>
+<h1 class="h3 mb-4">Choisir un nouveau mot de passe</h1>
 
-    {{ form_start(resetForm) }}
-        {{ form_row(resetForm.plainPassword) }}
-        <button class="btn btn-primary">Reset password</button>
-    {{ form_end(resetForm) }}
+<div class="row">
+    <div class="col-lg-6">
+        {{ form_start(resetForm) }}
+            {{ form_row(resetForm.plainPassword) }}
+
+            <div class="d-flex flex-wrap mt-3" style="gap:.75rem">
+                <button type="submit" class="btn btn-dark">Enregistrer</button>
+            </div>
+        {{ form_end(resetForm) }}
+    </div>
+</div>
 {% endblock %}

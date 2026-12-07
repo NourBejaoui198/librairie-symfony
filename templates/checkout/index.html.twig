@@ -1,4 +1,5 @@
 {% extends 'base.html.twig' %}
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
 
 {% block title %}Validation de la commande - Librairie{% endblock %}
 
@@ -11,8 +12,10 @@
             <h2 class="h5 mb-3">Livraison et paiement</h2>
             {{ form_start(form) }}
                 {{ form_widget(form) }}
-                <button type="submit" class="btn btn-dark">Confirmer la commande</button>
-                <a href="{{ path('cart_index') }}" class="btn btn-outline-secondary">Retour au panier</a>
+                <div class="d-flex flex-wrap mt-3" style="gap:.75rem">
+                    <button type="submit" class="btn btn-dark">Confirmer la commande</button>
+                    <a href="{{ path('cart_index') }}" class="btn btn-outline-dark">Retour au panier</a>
+                </div>
             {{ form_end(form) }}
         </div>
     </div>
@@ -23,8 +26,8 @@
             <ul class="list-group list-group-flush mb-3">
                 {% for item in items %}
                     <li class="list-group-item d-flex justify-content-between px-0">
-                        <span>{{ item.livre.titre }} <span class="text-muted">× {{ item.quantite }}</span></span>
-                        <span>{{ item.sousTotal|number_format(2, ',', ' ') }} DT</span>
+                        <span>{{ item.livre.titre }} <span class="text-black-50">× {{ item.quantite }}</span></span>
+                        <span class="text-nowrap">{{ item.sousTotal|number_format(2, ',', ' ') }} DT</span>
                     </li>
                 {% endfor %}
             </ul>

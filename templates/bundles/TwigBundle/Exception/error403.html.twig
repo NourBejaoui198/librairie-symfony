@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé - Librairie{% endblock %}
+
+{% block body %}
+<div class="text-center py-5">
+    <h1 class="display-4">403</h1>
+    <p class="lead">Accès refusé</p>
+    <p class="text-muted">Vous n'avez pas le droit d'accéder à cette page.</p>
+    <a href="{{ path('app_home') }}" class="btn btn-dark">Retour à l'accueil</a>
+</div>
+{% endblock %}

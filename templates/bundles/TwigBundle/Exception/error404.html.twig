@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable - Librairie{% endblock %}
+
+{% block body %}
+<div class="text-center py-5">
+    <h1 class="display-4">404</h1>
+    <p class="lead">Page introuvable</p>
+    <p class="text-muted">La page demandée n'existe pas ou a été déplacée.</p>
+    <a href="{{ path('catalogue_index') }}" class="btn btn-dark">Voir le catalogue</a>
+    <a href="{{ path('app_home') }}" class="btn btn-outline-dark">Accueil</a>
+</div>
+{% endblock %}
